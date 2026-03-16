@@ -78,7 +78,7 @@ graph TB
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/webweaver.git
+git clone https://github.com/eren23/geminilivehackathon.git
 cd webweaver
 
 # 2. Configure your API key
