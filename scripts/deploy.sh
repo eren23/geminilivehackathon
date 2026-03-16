@@ -17,6 +17,7 @@ gcloud run deploy "${SERVICE_NAME}" \
   --cpu 2 \
   --timeout 300 \
   --concurrency 1 \
+  --port 8899 \
   --allow-unauthenticated \
   --set-env-vars "GEMINI_API_KEY=${GEMINI_API_KEY:?Set GEMINI_API_KEY},HEADLESS=true"
 
