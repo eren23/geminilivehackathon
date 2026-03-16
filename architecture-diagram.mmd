@@ -1,0 +1,53 @@
+graph TB
+    User(["👤 User"]) -->|"Enter goal"| Frontend["Frontend<br/>(HTML / JS / CSS)"]
+    Frontend -->|"POST /api/task"| FastAPI["FastAPI Backend<br/>Port 8899"]
+    Frontend <-->|"WebSocket /ws/{id}"| FastAPI
+
+    FastAPI --> TM["Task Manager"]
+    TM --> Orch["Orchestrator<br/>(Google ADK BaseAgent)"]
+
+    subgraph AgentPipeline["Agent Pipeline"]
+        direction TB
+        Planner["1. Planner Agent<br/><i>gemini-3-flash-preview</i><br/>Goal → Subtasks"]
+        Navigator["2. Navigator Agent<br/><i>gemini-3-flash-preview</i><br/>Subtask → Browser Actions"]
+        Verifier["3. Verifier Agent<br/><i>gemini-3.1-flash-lite-preview</i><br/>Screenshot → Pass/Fail"]
+        Recovery["4. Error Recovery Agent<br/><i>gemini-3-flash-preview</i><br/>Failure → New Strategy"]
+        Summarizer["5. Summarizer Agent<br/><i>gemini-3.1-flash-lite-preview</i><br/>Results → Summary"]
+    end
+
+    Orch --> Planner
+    Planner -->|"Plan with subtasks"| Navigator
+    Navigator -->|"Action result"| Verifier
+    Verifier -->|"Failed"| Recovery
+    Recovery -->|"Retry"| Navigator
+    Verifier -->|"All passed"| Summarizer
+
+    Navigator --> CU["Computer Use Loop<br/>(max 15 steps)"]
+    CU --> Browser["Playwright<br/>Chromium Browser"]
+    Navigator -.->|"Fallback model"| FallbackModel["gemini-2.5-computer-use<br/>-preview"]
+
+    Browser --> DOM["DOM Compressor"]
+    DOM --> A11y["Compressed<br/>Accessibility Tree"]
+    A11y -->|"Context"| Planner
+    A11y -->|"Context"| Verifier
+    A11y -->|"Context"| Recovery
+
+    Browser -->|"Screenshots"| Navigator
+    Browser -->|"Screenshots"| Verifier
+
+    style User fill:#f9f9f9,stroke:#333
+    style Frontend fill:#e3f2fd,stroke:#1565c0,color:#000
+    style FastAPI fill:#e3f2fd,stroke:#1565c0,color:#000
+    style TM fill:#f3e5f5,stroke:#7b1fa2,color:#000
+    style Orch fill:#1565c0,stroke:#0d47a1,color:#fff
+    style AgentPipeline fill:#f5f5f5,stroke:#1565c0,color:#000
+    style Planner fill:#e8f5e9,stroke:#2e7d32,color:#000
+    style Navigator fill:#e8f5e9,stroke:#2e7d32,color:#000
+    style Verifier fill:#fff3e0,stroke:#e65100,color:#000
+    style Recovery fill:#ffebee,stroke:#c62828,color:#000
+    style Summarizer fill:#e8f5e9,stroke:#2e7d32,color:#000
+    style CU fill:#fce4ec,stroke:#880e4f,color:#000
+    style Browser fill:#e0f7fa,stroke:#00695c,color:#000
+    style DOM fill:#f3e5f5,stroke:#7b1fa2,color:#000
+    style A11y fill:#f3e5f5,stroke:#7b1fa2,color:#000
+    style FallbackModel fill:#fff3e0,stroke:#e65100,color:#000

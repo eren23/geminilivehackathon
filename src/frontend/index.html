@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebWeaver - Multi-Agent Browser AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <h1>WebWeaver</h1>
+    <span class="subtitle">Multi-Agent Browser AI</span>
+  </div>
+
+  <div class="input-bar">
+    <input type="text" id="goalInput" placeholder="Describe what you want to do in the browser..."
+           value="Find the cheapest flight from Berlin to Istanbul">
+    <button id="runBtn" onclick="startTask()">Run</button>
+  </div>
+
+  <div class="result-banner" id="resultBanner" style="display: none">
+    <div class="result-icon">✓</div>
+    <div class="result-content">
+      <div class="result-headline" id="resultHeadline"></div>
+      <div class="result-detail" id="resultDetail"></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="left-panel">
+      <div class="panel-section">
+        <h3>Agent Pipeline</h3>
+        <ul class="plan-list" id="planList">
+          <li class="plan-item pending" style="color: var(--text-dim)">
+            <span class="icon"></span>
+            <span>Waiting for task...</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel-section thinking-panel">
+        <h3>Agent Thinking</h3>
+        <div id="thinkingLog"></div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="tab-bar">
+        <button class="tab active" data-tab="browser" onclick="switchTab('browser')">Live Browser</button>
+        <button class="tab" data-tab="tree" onclick="switchTab('tree')">
+          A11y Tree
+          <span class="tab-badge" id="treeBadge"></span>
+        </button>
+      </div>
+
+      <div class="tab-content" id="tabContent">
+        <div class="tab-pane active" id="pane-browser">
+          <div class="browser-viewport">
+            <div class="screenshot-container" id="screenshotContainer">
+              <div class="placeholder" id="screenshotPlaceholder">Browser will appear here when task starts</div>
+              <img id="screenshotImg" style="display:none" alt="Browser screenshot">
+            </div>
+            <div class="url-bar" id="urlBar">-</div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="pane-tree">
+          <div class="tree-header">
+            <div class="tree-meta">
+              <span class="tree-title">What the AI sees</span>
+              <span class="source-badge" id="sourceLabel">—</span>
+              <span class="tree-timestamp" id="treeTimestamp"></span>
+            </div>
+            <div class="tree-actions">
+              <button class="tree-btn" onclick="expandAllNodes()">Expand All</button>
+              <button class="tree-btn" onclick="collapseAllNodes()">Collapse All</button>
+              <button class="tree-btn" id="toggleTextBtn" onclick="toggleTreeView()">Show Text</button>
+            </div>
+          </div>
+          <div class="tree-container" id="treeContainer">
+            <div class="tree-placeholder">Tree will appear after page analysis</div>
+          </div>
+          <pre class="tree-text-panel" id="treeTextPanel" style="display:none"></pre>
+        </div>
+      </div>
+
+      <div class="timeline-panel">
+        <h3>Action Timeline</h3>
+        <div id="timeline"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-bar-container">
+    <span class="progress-text" id="progressText">Ready</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="stats" id="statsText">0 actions</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
